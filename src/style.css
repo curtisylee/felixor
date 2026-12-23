@@ -154,6 +154,7 @@ html{scrollbar-color:#2A2D35 var(--bg); scrollbar-width:thin}
 .card-top{display:flex; align-items:center; justify-content:space-between; gap:1rem}
 .chip{font-size:.72rem; letter-spacing:.02em; color:var(--fg-3); border:1px solid var(--line-2); border-radius:99px; padding:.2rem .6rem; white-space:nowrap}
 .chip-dev{color:var(--accent); border-color:@@RING@@; background:var(--accent-dim)}
+.chip-live{color:#7EE2A8; border-color:rgba(126,226,168,.38); background:rgba(126,226,168,.12)}
 .card p{font-size:.95rem; color:var(--fg-2); margin-top:.15rem}
 .card .go{margin-top:auto; padding-top:1rem; font-size:.9rem; color:var(--fg-3); display:inline-flex; align-items:center; gap:.4rem;
           transition:color .25s var(--ease-out)}

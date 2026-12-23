@@ -53,6 +53,9 @@ steps_html = "".join(
   '<article class="step"><div class="step-n">%02d</div><h3 class="h3">%s</h3><p>%s</p></article>'
   % (i+1, s["t"], s["b"]) for i,s in enumerate(STEPS))
 labs_html = "".join('<b%s>%s</b>' % (' class="on"' if i==0 else '', s["t"].rstrip('.')) for i,s in enumerate(STEPS))
+LIVE = dict(slug="standclear", name="Stand Clear", status="Live", art="standclear",
+            url="https://standclearapp.com",
+            tag="Real-time safety alerts for the New York City subway, on iPhone and Android.")
 
 def card(p):
     return ('<a class="card pop" href="#/product/%s">'
@@ -61,6 +64,16 @@ def card(p):
             '<span class="chip chip-dev">%s</span></div>'
             '<p>%s</p><span class="go">View product %s</span></div></a>'
             ) % (p["slug"], p["art"], p["name"], p["name"], p["status"], p["tag"], AR)
+
+def live_card(p):
+    return ('<a class="card card-live pop" href="%s" target="_blank" rel="noopener">'
+            '<div class="card-art"><div class="art" style="--art:var(--art-%s)" role="img" aria-label="Screens from the %s app"></div></div>'
+            '<div class="card-body"><div class="card-top"><h3 class="h3">%s</h3>'
+            '<span class="chip chip-live">%s</span></div>'
+            '<p>%s</p><span class="go">Visit standclearapp.com %s</span></div></a>'
+            ) % (p["url"], p["art"], p["name"], p["name"], p["status"], p["tag"], AR)
+
+cards_html = live_card(LIVE) + "".join(card(p) for p in PRODUCTS)
 
 home = """
 <section class="hero" data-ground="#0A0B0E">
@@ -101,7 +114,7 @@ home = """
 <section class="section section-b" data-ground="#0A0B0E">
   <div class="wrap">
     <h2 class="h2 rise" style="max-width:16ch">What is on the bench</h2>
-    <p class="body rise d1" style="margin-top:1.5rem">Four products in active development. Each one started as a capability we could not stop thinking about.</p>
+    <p class="body rise d1" style="margin-top:1.5rem">Stand Clear, real-time safety alerts for the New York City subway, is live on iPhone and Android. Four more products are in active development.</p>
     <div class="cards">%(cards)s</div>
   </div>
 </section>
@@ -116,18 +129,18 @@ home = """
   </div>
 </section>
 """ % dict(words=words, ar=AR, track=track, steps=steps_html, labs=labs_html,
-           cards="".join(card(p) for p in PRODUCTS))
+           cards=cards_html)
 
 # ---------- portfolio ----------
 portfolio = """
 <section class="about-hero" data-ground="#0A0B0E">
   <div class="wrap">
     <h1 class="display rise in" style="max-width:14ch">Portfolio</h1>
-    <p class="lead rise d1" style="margin-top:1.5rem; max-width:56ch">Four products in active development. Nothing here is generally available yet, so every link below is a placeholder until launch.</p>
+    <p class="lead rise d1" style="margin-top:1.5rem; max-width:56ch">Stand Clear is live at standclearapp.com. Four more products are in active development, so their links are placeholders until launch.</p>
     <div class="cards">%s</div>
   </div>
 </section>
-""" % "".join(card(p) for p in PRODUCTS)
+""" % cards_html
 
 # ---------- product pages ----------
 def product_page(p):
@@ -294,7 +307,7 @@ BODY = """<title>Felixor</title>
 <script>%(js)s</script>
 """ % dict(face=FACE, css=css, pages="".join(pages), js=js,
            artvars=ARTVARS,
-           plinks="".join('<li><a href="#/product/%s">%s</a></li>' % (p["slug"], p["name"]) for p in PRODUCTS))
+           plinks='<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (LIVE["url"], LIVE["name"]) + "".join('<li><a href="#/product/%s">%s</a></li>' % (p["slug"], p["name"]) for p in PRODUCTS))
 
 open(_r("artifact.html"),"w").write(BODY)
 
